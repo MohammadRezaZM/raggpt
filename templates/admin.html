@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت - چت‌بات سامیز</title>
+    <link rel="stylesheet" href="/static/admin.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- صفحه تنظیمات -->
+        <div id="admin-page" class="page active">
+            <div class="admin-container">
+                <div class="admin-header">
+                    <h1>پنل مدیریت چت‌بات سامیز</h1>
+                    <a href="/chat" class="back-btn">← بازگشت به چت</a>
+                </div>
+
+                <div class="admin-content">
+                    <div class="settings-section">
+                        <h2>تنظیمات نمایش</h2>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label for="show-timings">نمایش زمان‌های اجرا در انتهای پاسخ‌ها</label>
+                                <p>فعال بودن این گزینه باعث نمایش زمان اجرای هر مرحله در انتهای پاسخ‌های ربات می‌شود.</p>
+                            </div>
+                            <div class="toggle-container">
+                                <input type="checkbox" id="show-timings" class="toggle-input">
+                                <label for="show-timings" class="toggle-label">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label for="show-prompts">نمایش دکمه نمایش prompt در چت</label>
+                                <p>فعال بودن این گزینه باعث نمایش دکمه‌ای برای مشاهده prompt ارسالی به مدل زبانی می‌شود.</p>
+                            </div>
+                            <div class="toggle-container">
+                                <input type="checkbox" id="show-prompts" class="toggle-input">
+                                <label for="show-prompts" class="toggle-label">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label for="enable-chatgpt">ترکیب پاسخ با ChatGPT</label>
+                                <p>فعال بودن این گزینه باعث ترکیب پاسخ چت‌بات محلی با پاسخ ChatGPT و ارائه یک پاسخ کامل می‌شود.</p>
+                            </div>
+                            <div class="toggle-container">
+                                <input type="checkbox" id="enable-chatgpt" class="toggle-input">
+                                <label for="enable-chatgpt" class="toggle-label">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2>تنظیمات مدل زبانی</h2>
+                        <div class="llm-settings-grid">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label for="llm-max-tokens">حداکثر تعداد توکن‌ها (max_tokens)</label>
+                                    <p>حداکثر تعداد توکن‌هایی که مدل می‌تواند تولید کند (1-1000)</p>
+                                </div>
+                                <div class="setting-input">
+                                    <input type="number" id="llm-max-tokens" min="1" max="1000" step="1">
+                                </div>
+                            </div>
+
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label for="llm-temperature">دما (temperature)</label>
+                                    <p>میزان تصادفی بودن پاسخ‌ها. مقادیر بالاتر = پاسخ‌های خلاقانه‌تر (0.0-2.0)</p>
+                                </div>
+                                <div class="setting-input">
+                                    <input type="number" id="llm-temperature" min="0.0" max="2.0" step="0.1">
+                                </div>
+                            </div>
+
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label for="llm-top-p">top_p</label>
+                                    <p>میزان تنوع در انتخاب کلمات. مقادیر پایین‌تر = پاسخ‌های متمرکزتر (0.0-1.0)</p>
+                                </div>
+                                <div class="setting-input">
+                                    <input type="number" id="llm-top-p" min="0.0" max="1.0" step="0.1">
+                                </div>
+                            </div>
+
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label for="llm-repeat-penalty">جریمه تکرار (repeat_penalty)</label>
+                                    <p>کاهش احتمال تکرار کلمات. مقادیر بالاتر = کمتر تکرار (0.0-2.0)</p>
+                                </div>
+                                <div class="setting-input">
+                                    <input type="number" id="llm-repeat-penalty" min="0.0" max="2.0" step="0.1">
+                                </div>
+                            </div>
+
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label for="llm-n-ctx">طول زمینه (n_ctx)</label>
+                                    <p>حداکثر طول زمینه/تاریخچه که مدل می‌تواند به خاطر بسپارد (512-32768)</p>
+                                </div>
+                                <div class="setting-input">
+                                    <input type="number" id="llm-n-ctx" min="512" max="32768" step="512">
+                                </div>
+                            </div>
+
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label for="llm-n-threads">تعداد نخ‌ها (n_threads)</label>
+                                    <p>تعداد نخ‌های پردازشی برای اجرای مدل (1-16)</p>
+                                </div>
+                                <div class="setting-input">
+                                    <input type="number" id="llm-n-threads" min="1" max="16" step="1">
+                                </div>
+                            </div>
+
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label for="llm-n-batch">اندازه دسته (n_batch)</label>
+                                    <p>اندازه دسته برای پردازش توکن‌ها (1-512)</p>
+                                </div>
+                                <div class="setting-input">
+                                    <input type="number" id="llm-n-batch" min="1" max="512" step="16">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-actions">
+                            <button onclick="loadLlmSettings()" class="refresh-btn">🔄 بارگذاری تنظیمات</button>
+                            <button onclick="saveLlmSettings()" class="save-btn">💾 ذخیره تنظیمات</button>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2>مدیریت دانش پایه</h2>
+                        <div class="kb-stats">
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <h3>آمار کلی</h3>
+                                    <div class="stat-content">
+                                        <p>در حال بارگذاری...</p>
+                                    </div>
+                                    <button onclick="loadKbStats()" class="refresh-btn">🔄 بروزرسانی</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="kb-actions">
+                            <div class="action-group">
+                                <h4>پاک‌سازی</h4>
+                                <button onclick="clearKb('knowledge_base')" class="danger-btn">پاک کردن دانش پایه</button>
+                                <button onclick="clearKb('conversations')" class="danger-btn">پاک کردن گفتگوها</button>
+                                <button onclick="clearKb('all')" class="danger-btn">پاک کردن همه</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2>جستجو در دانش پایه</h2>
+                        <div class="search-form">
+                            <input type="text" id="search-query" placeholder="عبارت جستجو را وارد کنید..." class="search-input">
+                            <input type="number" id="search-top-k" value="5" min="1" max="20" class="search-input number-input">
+                            <button onclick="searchKb()" class="search-btn">🔍 جستجو</button>
+                        </div>
+
+                        <div id="search-results" class="search-results">
+                            <!-- نتایج جستجو اینجا نمایش داده می‌شود -->
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2>اینجست محتوای جدید</h2>
+                        <div class="ingest-form">
+                            <textarea id="ingest-content" placeholder="محتوای دانش پایه را اینجا وارد کنید..." class="ingest-textarea" rows="8"></textarea>
+                            <input type="text" id="ingest-source" placeholder="منبع (اختیاری)" class="ingest-input">
+                            <input type="text" id="ingest-tags" placeholder="تگ‌ها (اختیاری، با کاما جدا کنید)" class="ingest-input">
+                            <button onclick="ingestContent()" class="ingest-btn">📥 اینجست محتوا</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>چت‌بات هوش مصنوعی سامیز</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- صفحه ورود -->
+        <div id="login-page" class="page active">
+            <div class="login-box">
+                <h1>چت‌بات هوش مصنوعی سامیز</h1>
+                <p>لطفاً کد ملی خود را وارد کنید تا وارد چت‌بات سامیز شوید.</p>
+                <input
+                    type="text"
+                    id="national-id"
+                    placeholder="کد ملی (۱۰ رقم)"
+                    maxlength="10"
+                >
+                <button onclick="login()">ورود به سامیز</button>
+                <div id="login-error" class="error"></div>
+            </div>
+        </div>
+
+        <!-- صفحه چت -->
+        <div id="chat-page" class="page">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h2>چت‌بات هوش مصنوعی سامیز</h2>
+                    <div class="header-buttons">
+                        <button onclick="showSettings()" class="settings-btn">⚙ تنظیمات</button>
+                        <button onclick="logout()" class="logout-btn">خروج از حساب</button>
+                    </div>
+                </div>
+                
+                <div id="chat-messages" class="chat-messages"></div>
+                
+                <div class="chat-input">
+                    <input
+                        type="text"
+                        id="message-input"
+                        placeholder="پیام خود را بنویسید..."
+                    >
+                    <button onclick="sendMessage()">ارسال</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+# --- Python ---
+__pycache__/
+venv/
+.env
+*.env
+*.pyc
+
+# --- Database / LocalCache ---
+*.db
+*.sqlite3
+chroma_db/
+knowledge_base/
+docs-content/
+*.bin
+*.pickle
+
+# --- Archives / Backups ---
+*.rar
+*.zip
+*.tar
+*.gz
+*.7z
+
+# --- Model files ---
+*.gguf
+*.parquet
+models/
+
+# --- LLM Settings ---
+llm_settings.json
+
+# --- IDEs / Editors ---
+.vscode/
+.idea/
+
+# --- Logs temp ---
+*.log
